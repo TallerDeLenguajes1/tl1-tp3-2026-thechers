@@ -75,26 +75,6 @@ scanf("%d", &id);
 
 }
 
-void BuscarNombre (char *V[], int cantidad){
-
-char palClave[20];
-
-printf("Ingrese un nombre: \n");
-fflush(stdin);
-gets(palClave);
-
-for (int i = 0; i < cantidad; i++)
-{
-	if(strstr(palClave,V[i])){
-
-		puts(V[i]);
-	}
-}
-
-
-}
-
-
 
 void liberarMemoria (char *V[], int cantidad){
 
