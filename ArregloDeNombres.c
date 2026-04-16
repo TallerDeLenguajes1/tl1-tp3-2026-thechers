@@ -48,7 +48,25 @@ void mostrarPersonas (char *V[], int cantidad) {
 
 }
 
-void BuscarNombre (char *V[], int cantidad) {
+void BuscaNombrePorPalabra (char *V[], int cantidad){
+
+char palClave[20];
+
+printf("Ingrese un nombre: \n");
+fflush(stdin);
+gets(palClave);
+
+for (int i = 0; i < cantidad; i++)
+{
+	if(strstr(palClave,V[i])){
+
+		puts(V[i]);
+	}
+}
+
+}
+
+void BuscaNombrePorId (char *V[], int cantidad) {
 
 int id;
 
@@ -74,14 +92,3 @@ scanf("%d", &id);
 
 
 }
-
-
-void liberarMemoria (char *V[], int cantidad){
-
-	for (int i = 0; i < cantidad; i++)
-	{
-		free(V[i]);
-	}
-
-	free(V);
-}	
