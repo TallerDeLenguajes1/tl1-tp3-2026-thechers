@@ -7,12 +7,15 @@
 void mostrarPersonas (char *V[],int cantidad);
 void BuscaNombrePorPalabra (char *V[], int cantidad);
 void BuscaNombrePorId (char *V[], int cantidad);
+void interfazUsuario(char *V[], int cantidad);
 void liberarMemoria (char *V[], int cantidad);
 
 int main () {
 		int cantLetras, cantidad = 5;
 		char *V[cantidad],nombre[TAMA],*pNombre;
 		
+
+
 
 		for (int i = 0; i < cantidad; i++)
 		{	
@@ -31,9 +34,7 @@ int main () {
 
 		}
 
-		mostrarPersonas(V, cantidad);
-		BuscaNombrePorPalabra(V,cantidad);
-		BuscaNombrePorId(V,cantidad);
+		interfazUsuario(V, cantidad);
 		liberarMemoria (V, cantidad);
 		
 		return 0;
@@ -75,14 +76,14 @@ scanf("%d", &id);
 
 	for (int i = 0; i < cantidad; i++)
 		{
-			if (id == i && id > 0 && id < 4)
+			if (id == i)
 			{
 				printf("%s \n",V[i]);
 			}
 
-			else{
-
-				printf("El numero no es valido.\n");
+			if (id < 0 || id > 4)
+			{
+				printf("El numero ingresado no es valido.\n");
 				break;
 			}
 			
@@ -91,6 +92,35 @@ scanf("%d", &id);
 
 
 }
+
+
+void interfazUsuario(char *V[], int cantidad)
+{
+	int opcion;
+
+	printf("Ingrese una opcion: \n");
+	printf("1. Listar Nombres\n");
+	printf("2. Mostrar por ID\n");
+	printf("3. Mostrar por Palabra Clave\n");
+	scanf("%d", &opcion);
+
+
+	switch(opcion){
+
+	case 1: mostrarPersonas(V, cantidad);
+		break;
+	
+	case 2: BuscaNombrePorId(V,cantidad);;
+	break;
+
+	case 3: BuscaNombrePorPalabra(V,cantidad);
+	break; 
+
+	}
+
+
+}
+
 
 void liberarMemoria (char *V[], int cantidad) {
 
