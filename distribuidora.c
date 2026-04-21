@@ -18,35 +18,35 @@ struct Producto *Productos; //El tamaño de este arreglo depende de la variable
  // “CantidadProductosAPedir”
 };
 
-struct Cliente* interfazCarga(char *TiposProductos[]);
-void mostrar(struct Cliente *clientes);
+struct Cliente* interfazCarga(char *TiposProductos[], int cantClientes);
+float calcularCosto (int a, float b);
+void mostrar(struct Cliente *clientes, int cantClientes);
 
 int main() {
 
     srand(time(NULL));
     char *TiposProductos[]={"Galletas","Snack","Cigarrillos","Caramelos","Bebidas"};
-
-    struct Cliente *clientes;
-
-    clientes = interfazCarga(TiposProductos);
-    mostrar(clientes);
-	return 0;
-
-}
-
-struct Cliente* interfazCarga(char *TiposProductos[])
-{
-
-    int num;
+    int cantClientes;
 
     struct Cliente *clientes;
 
     printf("Ingrese la cantidad de clientes a cargar: \n");
-    scanf("%d", &num);
+    scanf("%d", &cantClientes);
 
-    clientes = (struct Cliente *)malloc(num * sizeof(struct Cliente));
+    clientes = interfazCarga(TiposProductos,cantClientes);
+    mostrar(clientes,cantClientes);
+	return 0;
 
-    for (int i = 0; i < num; i++)
+}
+
+struct Cliente* interfazCarga(char *TiposProductos[], int cantClientes)
+{
+
+    struct Cliente *clientes;
+
+    clientes = (struct Cliente *)malloc(cantClientes * sizeof(struct Cliente));
+
+    for (int i = 0; i < cantClientes; i++)
     {
         (clientes+i)->ClienteID = i + 1;
 
@@ -75,25 +75,47 @@ struct Cliente* interfazCarga(char *TiposProductos[])
         return clientes;
 }
 
-void mostrar(struct Cliente *clientes){
 
-    for (int i = 0; i < 2; i++)
+float calcularCosto (int a, float b)
+{
+
+    return a*b;    
+
+}
+
+
+void mostrar(struct Cliente *clientes, int cantClientes){
+
+    int cantidad;
+    float precio;
+
+    for (int i = 0; i < cantClientes; i++)
     {
-        printf("%d\n", (clientes+i)->ClienteID);
-        printf("%s\n", (clientes+i)->NombreCliente);
-        printf("%d\n", (clientes+i)->CantidadProductosAPedir);
+        float suma = 0;
+        printf("Cliente Nro. %d\n", (clientes+i)->ClienteID);
+        printf("Nombre del Cliente: %s\n", (clientes+i)->NombreCliente);
+        printf("Cantidad de Productos: %d\n", (clientes+i)->CantidadProductosAPedir);
 
         for (int j = 0; j < clientes[i].CantidadProductosAPedir; j++)
         {
-           printf("%d\n", (clientes+i)->Productos[j].ProductoID);
-           printf("%d\n", (clientes+i)->Productos[j].Cantidad);
-           printf("%s\n", (clientes+i)->Productos[j].TipoProducto);
-           printf("%.2f\n", (clientes+i)->Productos[j].PrecioUnitario);
+            printf("###########\n");
+           printf("Producto Nro. %d\n", (clientes+i)->Productos[j].ProductoID);
+           printf("Cantidad: %d\n", (clientes+i)->Productos[j].Cantidad);
+           printf("Tipo: %s\n", (clientes+i)->Productos[j].TipoProducto);
+           printf("Precio: %.2f\n", (clientes+i)->Productos[j].PrecioUnitario);
 
 
+           cantidad = (clientes+i)->Productos[j].Cantidad;
+           precio = (clientes+i)->Productos[j].PrecioUnitario;
+           suma += calcularCosto(cantidad,precio);
 
+           printf("Costo: %.2f\n", calcularCosto(cantidad,precio));
+           
         }
-
+        printf("Total gastado por %s: %.2f\n", (clientes+i)->NombreCliente, suma);
+        printf("###########\n");
     }
 
 }
+
+
