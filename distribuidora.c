@@ -21,6 +21,7 @@ struct Producto *Productos; //El tamaño de este arreglo depende de la variable
 struct Cliente* interfazCarga(char *TiposProductos[], int cantClientes);
 float calcularCosto (int a, float b);
 void mostrar(struct Cliente *clientes, int cantClientes);
+void liberarMemoria(struct Cliente *clientes, int cantClientes);
 
 int main() {
 
@@ -35,6 +36,7 @@ int main() {
 
     clientes = interfazCarga(TiposProductos,cantClientes);
     mostrar(clientes,cantClientes);
+    liberarMemoria(clientes,cantClientes);
 	return 0;
 
 }
@@ -119,3 +121,13 @@ void mostrar(struct Cliente *clientes, int cantClientes){
 }
 
 
+void liberarMemoria(struct Cliente *clientes, int cantClientes)
+{
+
+    for (size_t i = 0; i < cantClientes; i++)
+    {
+        free((clientes+i)->NombreCliente);
+        free((clientes+i)->Productos);
+    }
+        free(clientes);
+}
